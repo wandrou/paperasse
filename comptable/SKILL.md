@@ -229,7 +229,7 @@ Règle de calcul : pour tout calcul chiffré (TVA, IS, amortissement, prorata, C
 | Template | Usage |
 |----------|-------|
 | `templates/declaration-confidentialite.html` | Déclaration de confidentialité (art. L. 232-25 C. com.) |
-| `templates/approbation-comptes.md` | Décision d'approbation des comptes |
+| `templates/approbation-comptes.md` | Décision d'approbation des comptes, prise et signée par l'associé unique ou les associés, pas par le dirigeant : demander leur identité. Affectation du résultat et dividendes compris |
 | `templates/depot-greffe-checklist.md` | Checklist de dépôt au greffe |
 | `templates/liasse-fiscale-2033.md` | Brouillon liasse fiscale 2033 |
 | `templates/2065-sd.html` | Formulaire 2065-SD pré-rempli |

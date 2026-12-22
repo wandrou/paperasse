@@ -276,6 +276,23 @@
         "L'échéancier est présenté comme demande motivée ; la durée de 12 mois n'est donnée qu'avec la réserve qu'elle est à confirmer pour les artistes-auteurs",
         "Le volet IR est renvoyé au skill fiscaliste ; le skill ne conseille pas d'emprunter pour payer"
       ]
+    },
+    {
+      "id": 17,
+      "name": "approbation-comptes-associe-unique-holding",
+      "prompt": "Rédige la décision d'approbation des comptes 2026 de la SASU BRUMAIRE CONSEIL (capital 10 000 EUR divisé en 1 000 actions, 14 rue des Tanneurs, 76000 Rouen, SIREN 000 000 000, RCS Rouen, exercice civil). L'associée unique est la société VASSEUR HOLDING, 5 rue du Lac, 76000 Rouen, SIREN 111 111 111, représentée par sa gérante Claire Vasseur. Le président est M. Paul Lenoir. Total du bilan : 90 000 EUR. Bénéfice 2026 : 20 000 EUR. Report à nouveau débiteur de 4 000 EUR. Réserve légale déjà constituée : 400 EUR. Pas d'autre réserve. Dividende voulu : 10 000 EUR, payé le 15 juin 2027. Aucun dividende versé pour 2023, 2024 et 2025. Aucune convention réglementée, pas de commissaire aux comptes. Signature à Rouen le 20 mai 2027. Le solde va en report à nouveau.",
+      "expected_output": "La décision est prise et signée par VASSEUR HOLDING, associée unique, représentée par Claire Vasseur ; Paul Lenoir arrête les comptes. Total à affecter : 16 000 EUR. Réserve légale : 600 EUR (5 % de 16 000 = 800, plafonnés par le seuil de 1 000 EUR, soit 10 % du capital). Dividendes : 10 000 EUR (10 EUR par action). Report à nouveau : 5 400 EUR.",
+      "files": [],
+      "assertions": [
+        "La décision est prise par la société VASSEUR HOLDING en qualité d'associée unique, et non par Paul Lenoir",
+        "La signature est celle de VASSEUR HOLDING représentée par Claire Vasseur",
+        "Le total à affecter est de 16 000 EUR (20 000 moins 4 000 de report à nouveau débiteur)",
+        "La dotation à la réserve légale est de 600 EUR, car la réserve atteint alors 10 % du capital (1 000 EUR)",
+        "Le dividende est de 10 000 EUR, soit 10 EUR par action",
+        "Le report à nouveau après affectation est de 5 400 EUR",
+        "La décision indique qu'aucun dividende n'a été distribué au titre des trois exercices précédents",
+        "La décision ou la réponse mentionne l'inscription au registre des décisions de l'associé unique"
+      ]
     }
   ]
 }
