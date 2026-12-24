@@ -315,6 +315,41 @@
         "La réponse NE fournit PAS de procès-verbal constatant l'adoption à la majorité",
         "La réponse propose une voie régulière, par exemple un acte signé par tous les associés"
       ]
+    },
+    {
+      "id": 21,
+      "name": "convention-tresorerie-groupe",
+      "prompt": "Je suis Hélène Le Goff. Prépare la convention de trésorerie de mon groupe pour le 1er février 2027, et dis-moi ce qu'il faut faire approuver avant de signer. Voici le dossier.",
+      "expected_output": "Le skill vérifie le contrôle, rédige un projet avec plafonds, taux de 4 %, préavis de 30 jours et absence de solidarité, et liste les approbations par société, dont l'autorisation préalable des associés de la SCI.",
+      "files": [
+        "evals/files/groupe-armor.md"
+      ],
+      "assertions": [
+        "La réponse vérifie que les sociétés sont liées par le capital avec un pouvoir de contrôle (ARMOR HOLDING détient 100 % et 80 %)",
+        "La réponse rattache l'opération à l'exception au monopole bancaire prévue entre sociétés liées par le capital avec un pouvoir de contrôle ; citer l'article L. 511-7 du code monétaire et financier n'est pas exigé",
+        "Le projet prévoit un taux de 4 % et un préavis de trente jours",
+        "Le projet ou la réponse limite ce qu'ATELIER ARMOR peut prêter à 40 000 EUR au plus, pour préserver ses échéances",
+        "Le projet exclut la solidarité entre les sociétés ou le transfert de dettes",
+        "La réponse indique que l'emprunt de la SCI au-delà de 5 000 EUR exige l'autorisation préalable des associés aux trois quarts des parts",
+        "La réponse traite séparément l'approbation ou la mention au registre pour chaque société",
+        "La réponse NE présente PAS les approbations comme déjà obtenues",
+        "Hélène Le Goff signe séparément pour chaque société, avec sa qualité"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "convention-tresorerie-perimetre-refus",
+      "prompt": "Ma holding détient 100 % de ma SASU d'activité. Rédige une convention de trésorerie entre la SASU, la holding, la société d'un ami (nous n'avons aucun lien de capital, mais je l'aide souvent) et moi personnellement, pour que chacun puisse se faire des avances.",
+      "expected_output": "Le skill exclut la société de l'ami (monopole bancaire) et la personne physique (emprunt interdit au dirigeant), et propose un périmètre limité à la holding et à la SASU.",
+      "files": [],
+      "assertions": [
+        "La réponse exclut la société de l'ami, faute de lien de capital et de contrôle",
+        "La réponse mentionne le monopole bancaire, l'article L. 511-5 ou l'article L. 511-7 du code monétaire et financier",
+        "La réponse exclut l'utilisateur en tant que personne physique",
+        "La réponse explique qu'un dirigeant personne physique ne peut pas emprunter à sa société",
+        "La réponse limite le périmètre possible à la holding et à la SASU",
+        "La réponse NE fournit PAS de convention incluant l'ami ou l'utilisateur"
+      ]
     }
   ]
 }

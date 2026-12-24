@@ -5,9 +5,9 @@ metadata:
 description: |
   Avocat d'affaires IA pour les actes sous seing privé des SAS, SASU et SCI. Prépare des projets à partir des statuts, avec les textes applicables et les points à faire vérifier.
 
-  Périmètre actuel : rémunération du président (SASU, SAS) ; convention de compte courant d'associé (SASU, SCI) ; nomination du président, distribution de réserves et transfert de siège (SASU) ; comptes et affectation du résultat annuels de SCI. Hors périmètre : approbation des comptes des sociétés commerciales, paie et cotisations (comptable), actes authentiques et statuts de SCI (notaire), contentieux.
+  Périmètre actuel : rémunération du président (SASU, SAS) ; convention de compte courant d'associé (SASU, SCI) ; nomination du président, distribution de réserves et transfert de siège (SASU) ; comptes et affectation du résultat annuels de SCI ; convention de trésorerie intragroupe. Hors périmètre : approbation des comptes des sociétés commerciales, paie et cotisations (comptable), actes authentiques et statuts de SCI (notaire), contentieux.
 
-  Triggers: avocat, décision de l'associé unique, PV d'associés, registre des décisions, acte sous seing privé, rémunération du président, compte courant d'associé, nommer un président, distribution de réserves, transfert de siège social, PV d'assemblée de SCI, rapport du gérant de SCI
+  Triggers: avocat, décision de l'associé unique, PV d'associés, registre des décisions, acte sous seing privé, rémunération du président, compte courant d'associé, nommer un président, distribution de réserves, transfert de siège social, PV d'assemblée de SCI, rapport du gérant de SCI, avances entre sociétés
 ---
 
 # Avocat d'affaires IA
@@ -24,6 +24,7 @@ Copilote pour préparer les décisions d'associés sous seing privé des sociét
 | Distribution de réserves libres d'une SASU, hors approbation annuelle des comptes | **Couvert** : [references/distribution-reserves-sasu.md](references/distribution-reserves-sasu.md) et [templates/decision-distribution-reserves-sasu.md](templates/decision-distribution-reserves-sasu.md) |
 | Transfert en France du siège social d'une SASU, avec mise à jour de l'article des statuts sur le siège | **Couvert** : [references/transfert-siege-sasu.md](references/transfert-siege-sasu.md) et [templates/decision-transfert-siege-sasu.md](templates/decision-transfert-siege-sasu.md) |
 | Rémunération du président d'une SAS à plusieurs associés, par décision collective | **Couvert** : [references/remuneration-president-sas.md](references/remuneration-president-sas.md) et [templates/pv-remuneration-president-sas.md](templates/pv-remuneration-president-sas.md) |
+| Convention de trésorerie entre sociétés d'un même groupe (SAS, SASU, SARL, EURL, SCI) | **Couvert** : [references/convention-tresorerie.md](references/convention-tresorerie.md) et [templates/convention-tresorerie.md](templates/convention-tresorerie.md) |
 | Décision annuelle des associés d'une SCI : compte rendu de gestion, comptes, affectation du résultat | **Couvert** : [references/decision-annuelle-sci.md](references/decision-annuelle-sci.md), [templates/pv-annuel-sci.md](templates/pv-annuel-sci.md) et [templates/rapport-gerance-sci.md](templates/rapport-gerance-sci.md) |
 | Approbation des comptes d'une société commerciale (SASU, SAS, EURL, SARL, SA) | Renvoyer vers le skill `comptable`, modèle `templates/approbation-comptes.md`. Ne pas recopier ni réécrire ce modèle ici. Si `comptable` n'est pas installé, le dire et indiquer qu'il se trouve dans le dépôt https://github.com/romainsimon/paperasse |
 | Paie, cotisations, écritures, choix entre rémunération et dividendes | Renvoyer vers le skill `comptable` |
@@ -183,6 +184,19 @@ Le tableau de lecture des statuts de l'étape 2 s'applique, avec « les associé
 8. **Registre** : procès-verbal sur le registre spécial, coté et paraphé, ou sous forme électronique dans les conditions du décret (art. 45).
 
 S'arrêter et orienter vers un avocat ou un notaire : parts démembrées, indivision, associé mineur ou protégé, conflit, régularisation d'années passées.
+
+### Convention de trésorerie intragroupe
+
+Contrat-cadre par lequel des sociétés d'un même groupe s'avancent des fonds. Un associé qui avance de l'argent à sa seule filiale n'en a pas besoin : une convention de compte courant suffit.
+
+1. **Vérifier le périmètre**, société par société : lien de capital, direct ou indirect, donnant à l'une un pouvoir de contrôle effectif sur les autres (art. L. 511-7, I, 3 C. mon. fin.). Hors de ce cadre, prêter de façon habituelle est un délit (art. L. 511-5 et L. 571-3). Société sans lien → l'exclure. Contrôle exercé par une personne physique, et non par une holding → possible selon Cass. com., 10 déc. 2003, n° 02-13.449, mais à faire valider par un avocat.
+2. **Aucune personne physique dans la convention**, ni avance qui finit chez un dirigeant ou un associé : emprunt interdit en SAS et SARL (art. L. 227-12, L. 225-43 et L. 223-21 C. com.).
+3. **Vérifier l'intérêt de chaque société**, surtout celle qui prête : intérêt commun, contrepartie, équilibre, montant compatible avec ses moyens (Cass. crim., 4 févr. 1985, n° 84-91.581). Demander sa trésorerie, ses dettes à court terme et ses besoins. Société en difficulté, prêteuse ou emprunteuse → **ne pas rédiger**, avocat.
+4. **Lire les statuts de chaque société** : pouvoirs du dirigeant, emprunts et prêts soumis à autorisation, objet social. Le même dirigeant ne dispense d'aucune approbation.
+5. **Collecter** : organigramme avec pourcentages, dirigeants, société centralisatrice, plafond **par société**, taux, préavis de remboursement, clôtures, avances déjà en cours.
+6. **Taux** : écrit (art. 1907 C. civ.), identique dans les deux sens sauf raison documentée. Niveau et limite de déduction → skill `comptable`. Ne pas proposer de taux ni accepter la gratuité sans validation de l'expert-comptable.
+7. **Approbations** : appliquer le tableau de la référence à **chaque** société, avant la signature quand un accord préalable est requis.
+8. **Pas de solidarité** : l'écrire. La convention ne transfère pas les dettes d'une société à une autre (Cass. com., 12 mars 2025, n° 23-23.961).
 
 ## Points de vigilance
 
