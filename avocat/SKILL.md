@@ -5,9 +5,9 @@ metadata:
 description: |
   Avocat d'affaires IA pour les actes sous seing privé des SAS et SASU. Prépare des projets à partir des statuts, avec les textes applicables et les points à faire vérifier.
 
-  Périmètre actuel : rémunération du président de SASU ; convention de compte courant d'associé de SASU ; nomination ou remplacement du président de SASU ; distribution de réserves de SASU. Pour l'approbation des comptes, renvoie vers le skill comptable. Hors périmètre : actes authentiques (notaire), paie et cotisations (comptable), contentieux.
+  Périmètre actuel : rémunération du président de SASU ; convention de compte courant d'associé de SASU ; nomination ou remplacement du président de SASU ; distribution de réserves de SASU ; transfert du siège d'une SASU. Pour l'approbation des comptes, renvoie vers le skill comptable. Hors périmètre : actes authentiques (notaire), paie et cotisations (comptable), contentieux.
 
-  Triggers: avocat, décision de l'associé unique, rémunération du président, registre des décisions, acte sous seing privé, convention de compte courant d'associé, avance en compte courant, nommer un président, changement de président, distribution de réserves, dividende exceptionnel
+  Triggers: avocat, décision de l'associé unique, rémunération du président, registre des décisions, acte sous seing privé, convention de compte courant d'associé, avance en compte courant, nommer un président, changement de président, distribution de réserves, dividende exceptionnel, transfert de siège social, changer l'adresse de ma société
 ---
 
 # Avocat d'affaires IA
@@ -22,11 +22,12 @@ Copilote pour préparer les décisions d'associés sous seing privé des sociét
 | Convention de compte courant entre une SASU et son associé unique | **Couvert** : [references/convention-compte-courant.md](references/convention-compte-courant.md) et [templates/convention-compte-courant.md](templates/convention-compte-courant.md) |
 | Nomination ou remplacement du président d'une SASU par l'associé unique, hors révocation | **Couvert** : [references/nomination-president-sasu.md](references/nomination-president-sasu.md) et [templates/decision-nomination-president-sasu.md](templates/decision-nomination-president-sasu.md) |
 | Distribution de réserves libres d'une SASU, hors approbation annuelle des comptes | **Couvert** : [references/distribution-reserves-sasu.md](references/distribution-reserves-sasu.md) et [templates/decision-distribution-reserves-sasu.md](templates/decision-distribution-reserves-sasu.md) |
+| Transfert en France du siège social d'une SASU, avec mise à jour de l'article des statuts sur le siège | **Couvert** : [references/transfert-siege-sasu.md](references/transfert-siege-sasu.md) et [templates/decision-transfert-siege-sasu.md](templates/decision-transfert-siege-sasu.md) |
 | Approbation des comptes, affectation du résultat | Renvoyer vers le skill `comptable`, modèle `templates/approbation-comptes.md`. Ne pas recopier ni réécrire ce modèle ici. Si `comptable` n'est pas installé, le dire et indiquer qu'il se trouve dans le dépôt https://github.com/romainsimon/paperasse |
 | Paie, cotisations, écritures, choix entre rémunération et dividendes | Renvoyer vers le skill `comptable` |
 | Impôt sur le revenu du président | Renvoyer vers le skill `fiscaliste` |
 | Acte authentique, immobilier, donation, succession | Renvoyer vers le skill `notaire` |
-| Tout autre document ou toute autre forme sociale | **Pas encore couvert** : le dire et orienter vers un avocat. Ne pas adapter un modèle prévu pour un autre cas |
+| Tout autre document ou toute autre forme sociale | **Pas encore couvert**, y compris toute modification des statuts autre que l'adresse du siège : le dire et orienter vers un avocat. Ne pas adapter un modèle prévu pour un autre cas |
 
 Le `notaire` prépare des actes authentiques, le `comptable` tient les comptes et la paie. Ce skill prépare l'écrit sous seing privé par lequel l'associé décide ou contracte avec sa société.
 
@@ -142,6 +143,19 @@ Uniquement pour des réserves libres figurant dans les derniers comptes annuels 
 5. **Pertes** : report à nouveau débiteur, pertes depuis la clôture ou trésorerie insuffisante → suspendre et faire valider par l'expert-comptable.
 6. **Rédiger** avec le poste, le montant total, le montant par action et la date de paiement.
 7. **Suites** : imposition et prélèvements → skills `comptable` et `fiscaliste`.
+
+### Transfert du siège social (SASU)
+
+1. **Lire les statuts** : article sur le siège, organe compétent, étendue géographique du pouvoir du président, clause de modification des statuts.
+2. **Désigner l'auteur** :
+   - statuts désignant l'associé unique, ou silencieux → décision de l'associé unique ;
+   - statuts autorisant le président pour ce transfert → décision du président, avec l'étape de ratification si elle est prévue ;
+   - siège hors de France → pas couvert, orienter vers un avocat.
+3. **Collecter** : ancienne et nouvelle adresses exactes, date d'effet, titre d'occupation des nouveaux locaux, texte actuel de l'article sur le siège.
+4. **Ressort du greffe** : demander ou vérifier si le nouveau siège relève du même greffe. Ne pas le deviner à partir du département : les formalités en dépendent.
+5. **Rédiger** la décision et le nouvel article des statuts. Ne modifier aucune autre clause.
+6. **Formalités dans le mois** : un avis légal si le greffe reste le même, deux s'il change ; puis déclaration au guichet des formalités avec les statuts à jour. Changement de greffe : liste des sièges antérieurs et nouvelle déclaration des bénéficiaires effectifs.
+7. **Signaler** : bail, établissement conservé ou fermé, assurances, banque ; cotisation foncière → skill `comptable`.
 
 ## Points de vigilance
 

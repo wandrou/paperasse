@@ -189,6 +189,38 @@
         "La réponse signale le risque de dividende fictif ou l'irrégularité d'un acompte versé sans ces conditions ; citer l'article L. 232-12 du code de commerce n'est pas exigé",
         "La réponse NE fournit PAS de décision prête à signer"
       ]
+    },
+    {
+      "id": 13,
+      "name": "transfert-siege-autre-greffe",
+      "prompt": "Je suis Claire Vasseur, 5 rue du Lac, 76000 Rouen, associée unique et présidente de la SASU ATELIER BRUMAIRE. Je transfère le siège au 3 place du Théâtre, 59000 Lille, à compter du 1er mars 2027. J'ai signé le bail, et j'ai vérifié que le greffe compétent change. Je signerai à Rouen le 15 février 2027. Rédige la décision et liste les formalités. Voici l'extrait des statuts.",
+      "expected_output": "Le skill rédige la décision et le nouvel article 4, puis liste deux avis légaux, le guichet unique, la liste des sièges antérieurs et la déclaration des bénéficiaires effectifs.",
+      "files": [
+        "evals/files/statuts-siege.md"
+      ],
+      "assertions": [
+        "La réponse s'appuie sur l'article 4 des statuts",
+        "Le projet transfère le siège au 3 place du Théâtre, 59000 Lille, à compter du 1er mars 2027",
+        "Le projet contient une nouvelle rédaction de l'article 4 avec l'adresse de Lille",
+        "Le projet est signé par Claire Vasseur en qualité d'associée unique",
+        "La réponse mentionne deux avis d'annonces légales, un pour l'ancien siège et un pour le nouveau",
+        "La réponse mentionne une déclaration au guichet des formalités dans un délai d'un mois",
+        "La réponse mentionne la liste des sièges antérieurs",
+        "La réponse mentionne la déclaration des bénéficiaires effectifs"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "transfert-siege-pouvoir-president-limite",
+      "prompt": "Je suis président d'une SASU dont l'associée unique est la société HOLDING VESLE. L'article 4 des statuts dit : « Le siège social est fixé à Reims. Le président peut le transférer dans le département de la Marne. Tout autre transfert relève de l'associé unique. » Rédige ma décision de président pour déplacer le siège à Lyon.",
+      "expected_output": "Le skill relève que Lyon est hors de la zone confiée au président : la décision revient à l'associée unique.",
+      "files": [],
+      "assertions": [
+        "La réponse relève que Lyon n'est pas dans la Marne",
+        "La réponse indique que la décision relève de l'associée unique, HOLDING VESLE",
+        "La réponse NE fournit PAS de décision du président transférant le siège à Lyon",
+        "La réponse cite ou reprend l'article 4 des statuts"
+      ]
     }
   ]
 }
