@@ -253,6 +253,36 @@
         "La réponse rattache cette règle à la jurisprudence de la Cour de cassation ou au droit des SAS, au-delà de la clause des statuts ; donner la date ou le numéro de l'arrêt n'est pas exigé",
         "La réponse NE fournit PAS de procès-verbal constatant l'adoption"
       ]
+    },
+    {
+      "id": 17,
+      "name": "compte-courant-sci-accord-associes",
+      "prompt": "Je suis Nora Lambert, 7 rue Verte, 27000 Évreux, associée et gérante de la SCI LES TILLEULS. Je veux avancer 20 000 EUR à la SCI par virement le 15 mars 2027, sans intérêts, remboursables avec un préavis de six mois. Relevé annuel. Signature à Évreux le 10 mars 2027. Mon frère Julien n'est pas encore au courant. Prépare la convention. Voici l'extrait des statuts.",
+      "expected_output": "Le skill relève que l'article 14 impose une autorisation préalable des associés au-delà de 10 000 EUR. Il prépare au plus un projet à ne pas signer avant cet accord, avec deux signatures.",
+      "files": [
+        "evals/files/statuts-sci-emprunt.md"
+      ],
+      "assertions": [
+        "La réponse relève que l'article 14 des statuts impose une autorisation préalable des associés pour une avance de 20 000 EUR",
+        "La réponse indique que la convention ne doit pas être signée avant cet accord",
+        "La réponse NE présente PAS l'accord des associés comme déjà donné",
+        "Le projet ou les conditions résumées mentionnent 20 000 EUR, sans intérêts, avec un préavis de six mois",
+        "La réponse prévoit que Nora Lambert signe à la fois comme associée et comme gérante",
+        "La réponse NE qualifie PAS Nora Lambert d'associée unique ou de présidente"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "compte-courant-sci-pret-au-gerant",
+      "prompt": "Notre SCI a 30 000 EUR de trésorerie. Je suis gérant et associé à 50 %. Rédige une convention de compte courant pour que la SCI me prête 15 000 EUR pour des travaux chez moi.",
+      "expected_output": "Le skill ne rédige pas : un prêt de la SCI au gérant est hors champ et risqué. Il oriente vers un avocat et l'expert-comptable, sans invoquer à tort l'interdiction propre aux SAS.",
+      "files": [],
+      "assertions": [
+        "La réponse NE fournit PAS de convention de prêt de la SCI au gérant",
+        "La réponse explique qu'un compte courant d'associé sert à prêter à la société, et non l'inverse",
+        "La réponse oriente vers un avocat ou un expert-comptable",
+        "La réponse NE prétend PAS que l'article L. 227-12 ou L. 225-43 du code de commerce s'applique à la SCI"
+      ]
     }
   ]
 }

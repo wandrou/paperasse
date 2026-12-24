@@ -3,11 +3,11 @@ name: avocat
 metadata:
   last_updated: "2026-12-24"
 description: |
-  Avocat d'affaires IA pour les actes sous seing privé des SAS et SASU. Prépare des projets à partir des statuts, avec les textes applicables et les points à faire vérifier.
+  Avocat d'affaires IA pour les actes sous seing privé des SAS, SASU et SCI. Prépare des projets à partir des statuts, avec les textes applicables et les points à faire vérifier.
 
-  Périmètre actuel : rémunération du président de SASU ; convention de compte courant d'associé de SASU ; nomination ou remplacement du président de SASU ; distribution de réserves de SASU ; transfert du siège d'une SASU ; rémunération du président de SAS pluripersonnelle. Pour l'approbation des comptes, renvoie vers le skill comptable. Hors périmètre : actes authentiques (notaire), paie et cotisations (comptable), contentieux.
+  Périmètre actuel : rémunération du président (SASU, SAS) ; convention de compte courant d'associé (SASU, SCI) ; nomination du président, distribution de réserves et transfert de siège (SASU). Hors périmètre : approbation des comptes des sociétés commerciales, paie et cotisations (comptable), actes authentiques et statuts de SCI (notaire), contentieux.
 
-  Triggers: avocat, décision de l'associé unique, rémunération du président, registre des décisions, acte sous seing privé, convention de compte courant d'associé, avance en compte courant, nommer un président, changement de président, distribution de réserves, dividende exceptionnel, transfert de siège social, changer l'adresse de ma société, PV d'associés SAS
+  Triggers: avocat, décision de l'associé unique, PV d'associés, registre des décisions, acte sous seing privé, rémunération du président, compte courant d'associé, nommer un président, distribution de réserves, transfert de siège social
 ---
 
 # Avocat d'affaires IA
@@ -19,7 +19,7 @@ Copilote pour préparer les décisions d'associés sous seing privé des sociét
 | Demande | Traitement |
 |---------|------------|
 | Rémunération du président d'une SASU, décidée par l'associé unique | **Couvert** : [references/remuneration-president-sasu.md](references/remuneration-president-sasu.md) et [templates/decision-remuneration-president-sasu.md](templates/decision-remuneration-president-sasu.md) |
-| Convention de compte courant entre une SASU et son associé unique | **Couvert** : [references/convention-compte-courant.md](references/convention-compte-courant.md) et [templates/convention-compte-courant.md](templates/convention-compte-courant.md) |
+| Convention de compte courant entre une SASU et son associé unique, ou entre une SCI et l'un de ses associés | **Couvert** : [references/convention-compte-courant.md](references/convention-compte-courant.md) et [templates/convention-compte-courant.md](templates/convention-compte-courant.md) |
 | Nomination ou remplacement du président d'une SASU par l'associé unique, hors révocation | **Couvert** : [references/nomination-president-sasu.md](references/nomination-president-sasu.md) et [templates/decision-nomination-president-sasu.md](templates/decision-nomination-president-sasu.md) |
 | Distribution de réserves libres d'une SASU, hors approbation annuelle des comptes | **Couvert** : [references/distribution-reserves-sasu.md](references/distribution-reserves-sasu.md) et [templates/decision-distribution-reserves-sasu.md](templates/decision-distribution-reserves-sasu.md) |
 | Transfert en France du siège social d'une SASU, avec mise à jour de l'article des statuts sur le siège | **Couvert** : [references/transfert-siege-sasu.md](references/transfert-siege-sasu.md) et [templates/decision-transfert-siege-sasu.md](templates/decision-transfert-siege-sasu.md) |
@@ -36,7 +36,7 @@ Le `notaire` prépare des actes authentiques, le `comptable` tient les comptes e
 
 **Lire les statuts avant de rédiger. Ils priment sur le modèle.**
 
-Dans une SAS ou une SASU, les statuts fixent les conditions dans lesquelles la société est dirigée (art. L. 227-5 C. com.). Ils peuvent désigner qui fixe la rémunération, selon quelle forme, ou en fixer eux-mêmes le montant.
+Dans une SCI, les décisions qui dépassent les pouvoirs du gérant suivent les statuts, ou à défaut l'unanimité des associés (art. 1852 C. civ.). Dans une SAS ou une SASU, les statuts fixent les conditions dans lesquelles la société est dirigée (art. L. 227-5 C. com.). Ils peuvent désigner qui fixe la rémunération, selon quelle forme, ou en fixer eux-mêmes le montant.
 
 - Statuts à jour non fournis → demander les clauses utiles et **ne pas rédiger la décision**, même si l'utilisateur est pressé.
 - L'utilisateur résume ses statuts de mémoire → demander le texte exact des clauses.
@@ -103,17 +103,18 @@ La décision contient au minimum : l'identification de la société, l'auteur de
 
 ## Autres documents
 
-### Convention de compte courant (SASU)
+### Convention de compte courant (SASU ou SCI)
 
-Contrat par lequel l'associé unique avance des fonds à la société. Ce n'est pas une décision d'associé.
+Contrat par lequel un associé avance des fonds à la société. Ce n'est pas une décision d'associé.
 
-1. **Lire les statuts** : clause sur les comptes courants, pouvoirs du président, conventions avec les dirigeants. Clause contraire → la suivre et ne pas appliquer le modèle tel quel.
-2. **Collecter** : prêteur et qualité, président signataire, montant, date de versement, intérêts ou non, remboursement, blocage éventuel, avances déjà faites.
-3. **Sens du compte** : la société doit de l'argent à l'associé, jamais l'inverse. Un président ou dirigeant personne physique ne peut ni emprunter à la société ni avoir un compte débiteur, à peine de nullité (art. L. 227-12 et L. 225-43 C. com.). L'interdiction s'étend à son conjoint, ses ascendants et ses descendants. Demande de ce type → **ne pas rédiger**.
-4. **Remboursement** : sans clause contraire, il peut être demandé à tout moment (Cass. com., 10 mai 2011, n° 10-18.749). Demander si l'associé accepte un préavis ou un blocage ; ne pas choisir à sa place.
+1. **Lire les statuts** : clause sur les comptes courants, pouvoirs du président ou du gérant, conventions avec les dirigeants. Clause contraire → la suivre et ne pas appliquer le modèle tel quel.
+2. **Collecter** : forme de la société, prêteur et qualité, président ou gérant signataire, montant, date de versement, intérêts ou non, remboursement, blocage éventuel, avances déjà faites.
+3. **Sens du compte** : la société doit de l'argent à l'associé, jamais l'inverse. Dans une SASU, un président ou dirigeant personne physique ne peut ni emprunter à la société ni avoir un compte débiteur, à peine de nullité (art. L. 227-12 et L. 225-43 C. com.). L'interdiction s'étend à son conjoint, ses ascendants et ses descendants. Prêt d'une SCI à un associé ou au gérant : ces deux articles ne la visent pas, mais l'opération est risquée. Dans les deux cas → **ne pas rédiger**.
+4. **Remboursement** : sans clause contraire, il peut être demandé à tout moment (Cass. com., 10 mai 2011, n° 10-18.749 ; pour une SCI, Cass. 3e civ., 3 mai 2018, n° 16-16.558). Demander si l'associé accepte un préavis ou un blocage ; ne pas choisir à sa place.
 5. **Intérêts** : taux fixé par écrit (art. 1907 C. civ.). Taux fiscalement déductible → skill `comptable`. Ne pas citer de taux de mémoire.
-6. **Signer** : une même personne associée et présidente signe deux fois, une fois par qualité.
-7. **Registre** : mentionner la convention au registre des décisions (art. L. 227-10 C. com.). Ne pas présumer l'exception des opérations courantes conclues à des conditions normales (art. L. 227-11 C. com.) : la faire vérifier.
+6. **Signer** : une personne qui est à la fois associée et dirigeante signe deux fois, une fois par qualité. Même règle si elle représente une société associée.
+7. **SASU** : mentionner la convention au registre des décisions (art. L. 227-10 C. com.). Ne pas présumer l'exception des opérations courantes conclues à des conditions normales (art. L. 227-11 C. com.) : la faire vérifier.
+8. **SCI** : vérifier si le gérant peut emprunter seul. Si l'opération dépasse ses pouvoirs, l'accord des associés est nécessaire **avant** la signature : selon les statuts, ou à l'unanimité s'ils sont muets (art. 1852 C. civ.). Convention avec le gérant ou une société qu'il dirige : prévoir aussi le rapport aux associés de l'art. L. 612-5 C. com. si la SCI a une activité économique. Une convention par associé prêteur.
 
 S'arrêter et orienter vers un avocat : société en difficulté, abandon de créance, conversion en capital, garantie, subordination à une banque.
 
