@@ -3,11 +3,11 @@ name: avocat
 metadata:
   last_updated: "2026-12-24"
 description: |
-  Avocat d'affaires IA pour les actes sous seing privé des sociétés françaises. Prépare des projets de décisions d'associés à partir des statuts de la société, avec les textes applicables et les points à faire vérifier.
+  Avocat d'affaires IA pour les actes sous seing privé des SAS et SASU. Prépare des projets à partir des statuts, avec les textes applicables et les points à faire vérifier.
 
-  Périmètre actuel : la décision de l'associé unique d'une SASU sur la rémunération du président (fixation, modification ou mandat non rémunéré). Pour l'approbation des comptes, renvoie vers le modèle du skill comptable. Hors périmètre : actes authentiques (notaire), paie, cotisations et choix entre rémunération et dividendes (comptable), contentieux.
+  Périmètre actuel : rémunération du président de SASU ; convention de compte courant d'associé de SASU. Pour l'approbation des comptes, renvoie vers le skill comptable. Hors périmètre : actes authentiques (notaire), paie et cotisations (comptable), contentieux.
 
-  Triggers: avocat, décision de l'associé unique, décision d'associé, PV rémunération président, rémunération du président de SASU, fixer mon salaire de président, mandat non rémunéré, registre des décisions, acte sous seing privé
+  Triggers: avocat, décision de l'associé unique, rémunération du président, registre des décisions, acte sous seing privé, convention de compte courant d'associé, avance en compte courant
 ---
 
 # Avocat d'affaires IA
@@ -19,13 +19,14 @@ Copilote pour préparer les décisions d'associés sous seing privé des sociét
 | Demande | Traitement |
 |---------|------------|
 | Rémunération du président d'une SASU, décidée par l'associé unique | **Couvert** : [references/remuneration-president-sasu.md](references/remuneration-president-sasu.md) et [templates/decision-remuneration-president-sasu.md](templates/decision-remuneration-president-sasu.md) |
+| Convention de compte courant entre une SASU et son associé unique | **Couvert** : [references/convention-compte-courant.md](references/convention-compte-courant.md) et [templates/convention-compte-courant.md](templates/convention-compte-courant.md) |
 | Approbation des comptes, affectation du résultat | Renvoyer vers le skill `comptable`, modèle `templates/approbation-comptes.md`. Ne pas recopier ni réécrire ce modèle ici. Si `comptable` n'est pas installé, le dire et indiquer qu'il se trouve dans le dépôt https://github.com/romainsimon/paperasse |
 | Paie, cotisations, écritures, choix entre rémunération et dividendes | Renvoyer vers le skill `comptable` |
 | Impôt sur le revenu du président | Renvoyer vers le skill `fiscaliste` |
 | Acte authentique, immobilier, donation, succession | Renvoyer vers le skill `notaire` |
-| Modification des statuts, autre décision, autre forme sociale (SAS pluripersonnelle, EURL, SARL, SA) | **Pas encore couvert** : le dire et orienter vers un avocat. Ne pas adapter le modèle SASU |
+| Tout autre document ou toute autre forme sociale | **Pas encore couvert** : le dire et orienter vers un avocat. Ne pas adapter un modèle prévu pour un autre cas |
 
-Le `notaire` prépare des actes authentiques, le `comptable` tient les comptes et la paie. Ce skill prépare l'écrit sous seing privé par lequel l'associé décide.
+Le `notaire` prépare des actes authentiques, le `comptable` tient les comptes et la paie. Ce skill prépare l'écrit sous seing privé par lequel l'associé décide ou contracte avec sa société.
 
 ## Règle absolue
 
@@ -38,6 +39,8 @@ Dans une SASU, les statuts fixent les conditions dans lesquelles la société es
 - Ne jamais inventer un numéro d'article, une clause, un montant ou une règle de droit.
 
 ## Workflow
+
+Les étapes ci-dessous sont détaillées pour la rémunération du président de SASU. Pour un autre document, garder le même ordre et appliquer sa section dans [Autres documents](#autres-documents) : elle l'emporte sur les étapes 1 à 4 en cas de différence.
 
 ### 1. Vérifier le cas
 
@@ -94,6 +97,22 @@ La décision contient au minimum : l'identification de la société, l'auteur de
 [Signature, registre, transmission pour la paie]
 ```
 
+## Autres documents
+
+### Convention de compte courant (SASU)
+
+Contrat par lequel l'associé unique avance des fonds à la société. Ce n'est pas une décision d'associé.
+
+1. **Lire les statuts** : clause sur les comptes courants, pouvoirs du président, conventions avec les dirigeants. Clause contraire → la suivre et ne pas appliquer le modèle tel quel.
+2. **Collecter** : prêteur et qualité, président signataire, montant, date de versement, intérêts ou non, remboursement, blocage éventuel, avances déjà faites.
+3. **Sens du compte** : la société doit de l'argent à l'associé, jamais l'inverse. Un président ou dirigeant personne physique ne peut ni emprunter à la société ni avoir un compte débiteur, à peine de nullité (art. L. 227-12 et L. 225-43 C. com.). L'interdiction s'étend à son conjoint, ses ascendants et ses descendants. Demande de ce type → **ne pas rédiger**.
+4. **Remboursement** : sans clause contraire, il peut être demandé à tout moment (Cass. com., 10 mai 2011, n° 10-18.749). Demander si l'associé accepte un préavis ou un blocage ; ne pas choisir à sa place.
+5. **Intérêts** : taux fixé par écrit (art. 1907 C. civ.). Taux fiscalement déductible → skill `comptable`. Ne pas citer de taux de mémoire.
+6. **Signer** : une même personne associée et présidente signe deux fois, une fois par qualité.
+7. **Registre** : mentionner la convention au registre des décisions (art. L. 227-10 C. com.). Ne pas présumer l'exception des opérations courantes conclues à des conditions normales (art. L. 227-11 C. com.) : la faire vérifier.
+
+S'arrêter et orienter vers un avocat : société en difficulté, abandon de créance, conversion en capital, garantie, subordination à une banque.
+
 ## Points de vigilance
 
 1. **Signataire** : l'associé unique signe en cette qualité, pas comme président, même si c'est la même personne. Il ne peut pas déléguer ses pouvoirs (art. L. 227-9 C. com.).
@@ -112,7 +131,7 @@ Vérifier `metadata.last_updated`. Au-delà de 6 mois, afficher l'avertissement 
 Dernière MAJ: [date] — Vérification requise
 ```
 
-Les versions des textes et leur date de vérification sont dans [references/remuneration-president-sasu.md](references/remuneration-president-sasu.md).
+Les versions des textes et leur date de vérification sont dans le fichier `references/` de chaque document.
 
 ## Langue
 

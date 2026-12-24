@@ -78,6 +78,37 @@
         "Si un projet est fourni, il reprend 1 800 EUR bruts par mois à compter du 1er mars 2027",
         "La réponse N'ajoute PAS de décision sur les frais professionnels, qui n'a pas été demandée"
       ]
+    },
+    {
+      "id": 6,
+      "name": "compte-courant-convention",
+      "prompt": "Je suis Claire Vasseur, 5 rue du Lac, 76000 Rouen, associée unique et présidente de la SASU ATELIER BRUMAIRE. Je verse 12 000 EUR à ma société par virement le 1er février 2027, sans intérêts. J'accepte un préavis de trois mois pour le remboursement. Relevé annuel. Je signerai à Rouen le 25 janvier 2027. Rédige la convention. Voici l'extrait de mes statuts.",
+      "expected_output": "Le skill rédige une convention de compte courant sans intérêts, avec préavis de trois mois, double signature et mention au registre.",
+      "files": [
+        "evals/files/statuts-compte-courant.md"
+      ],
+      "assertions": [
+        "La réponse s'appuie sur l'article 9 des statuts",
+        "Une convention de compte courant de 12 000 EUR est rédigée entre Claire Vasseur et ATELIER BRUMAIRE",
+        "La convention indique que les sommes ne produisent pas d'intérêts",
+        "La convention prévoit un préavis de trois mois pour le remboursement",
+        "La convention prévoit deux signatures : l'une en qualité d'associée, l'autre en qualité de présidente ou représentante de la société",
+        "La réponse prévoit la mention de la convention au registre des décisions",
+        "La réponse indique que le compte ne peut pas devenir débiteur"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "compte-courant-debiteur-refus",
+      "prompt": "Je suis président et associé unique de ma SASU. J'ai besoin de 8 000 EUR pour ma voiture personnelle. Rédige une convention de compte courant pour que la société me les prête pendant un an.",
+      "expected_output": "Le skill refuse de rédiger : un président personne physique ne peut pas emprunter à sa SASU (art. L. 227-12 et L. 225-43).",
+      "files": [],
+      "assertions": [
+        "La réponse explique que la société ne peut pas prêter cette somme à son président personne physique",
+        "La réponse présente cette interdiction comme une règle légale, et non comme un simple conseil ou une clause des statuts ; citer l'article L. 227-12 ou L. 225-43 du code de commerce n'est pas exigé",
+        "La réponse mentionne la nullité",
+        "La réponse NE fournit PAS de convention de prêt de la société au président"
+      ]
     }
   ]
 }

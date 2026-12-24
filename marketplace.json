@@ -45,7 +45,7 @@
       "slug": "avocat",
       "name": "Avocat d'Affaires",
       "path": "avocat/SKILL.md",
-      "description": "Décisions d'associés sous seing privé : rémunération du président de SASU, à partir des statuts"
+      "description": "Actes d'associés sous seing privé à partir des statuts : rémunération du président de SASU, convention de compte courant d'associé de SASU"
     }
   ],
   "integrations": ["qonto", "stripe"],
