@@ -5,9 +5,9 @@ metadata:
 description: |
   Avocat d'affaires IA pour les actes sous seing privé des SAS, SASU et SCI. Prépare des projets à partir des statuts, avec les textes applicables et les points à faire vérifier.
 
-  Périmètre actuel : rémunération du président (SASU, SAS) ; convention de compte courant d'associé (SASU, SCI) ; nomination du président, distribution de réserves et transfert de siège (SASU). Hors périmètre : approbation des comptes des sociétés commerciales, paie et cotisations (comptable), actes authentiques et statuts de SCI (notaire), contentieux.
+  Périmètre actuel : rémunération du président (SASU, SAS) ; convention de compte courant d'associé (SASU, SCI) ; nomination du président, distribution de réserves et transfert de siège (SASU) ; comptes et affectation du résultat annuels de SCI. Hors périmètre : approbation des comptes des sociétés commerciales, paie et cotisations (comptable), actes authentiques et statuts de SCI (notaire), contentieux.
 
-  Triggers: avocat, décision de l'associé unique, PV d'associés, registre des décisions, acte sous seing privé, rémunération du président, compte courant d'associé, nommer un président, distribution de réserves, transfert de siège social
+  Triggers: avocat, décision de l'associé unique, PV d'associés, registre des décisions, acte sous seing privé, rémunération du président, compte courant d'associé, nommer un président, distribution de réserves, transfert de siège social, PV d'assemblée de SCI, rapport du gérant de SCI
 ---
 
 # Avocat d'affaires IA
@@ -24,10 +24,11 @@ Copilote pour préparer les décisions d'associés sous seing privé des sociét
 | Distribution de réserves libres d'une SASU, hors approbation annuelle des comptes | **Couvert** : [references/distribution-reserves-sasu.md](references/distribution-reserves-sasu.md) et [templates/decision-distribution-reserves-sasu.md](templates/decision-distribution-reserves-sasu.md) |
 | Transfert en France du siège social d'une SASU, avec mise à jour de l'article des statuts sur le siège | **Couvert** : [references/transfert-siege-sasu.md](references/transfert-siege-sasu.md) et [templates/decision-transfert-siege-sasu.md](templates/decision-transfert-siege-sasu.md) |
 | Rémunération du président d'une SAS à plusieurs associés, par décision collective | **Couvert** : [references/remuneration-president-sas.md](references/remuneration-president-sas.md) et [templates/pv-remuneration-president-sas.md](templates/pv-remuneration-president-sas.md) |
-| Approbation des comptes, affectation du résultat | Renvoyer vers le skill `comptable`, modèle `templates/approbation-comptes.md`. Ne pas recopier ni réécrire ce modèle ici. Si `comptable` n'est pas installé, le dire et indiquer qu'il se trouve dans le dépôt https://github.com/romainsimon/paperasse |
+| Décision annuelle des associés d'une SCI : compte rendu de gestion, comptes, affectation du résultat | **Couvert** : [references/decision-annuelle-sci.md](references/decision-annuelle-sci.md), [templates/pv-annuel-sci.md](templates/pv-annuel-sci.md) et [templates/rapport-gerance-sci.md](templates/rapport-gerance-sci.md) |
+| Approbation des comptes d'une société commerciale (SASU, SAS, EURL, SARL, SA) | Renvoyer vers le skill `comptable`, modèle `templates/approbation-comptes.md`. Ne pas recopier ni réécrire ce modèle ici. Si `comptable` n'est pas installé, le dire et indiquer qu'il se trouve dans le dépôt https://github.com/romainsimon/paperasse |
 | Paie, cotisations, écritures, choix entre rémunération et dividendes | Renvoyer vers le skill `comptable` |
 | Impôt sur le revenu du président | Renvoyer vers le skill `fiscaliste` |
-| Acte authentique, immobilier, donation, succession | Renvoyer vers le skill `notaire` |
+| Acte authentique, immobilier, donation, succession, statuts de SCI, parts démembrées | Renvoyer vers le skill `notaire` |
 | Tout autre document ou toute autre forme sociale | **Pas encore couvert**, y compris toute modification des statuts autre que l'adresse du siège : le dire et orienter vers un avocat. Ne pas adapter un modèle prévu pour un autre cas |
 
 Le `notaire` prépare des actes authentiques, le `comptable` tient les comptes et la paie. Ce skill prépare l'écrit sous seing privé par lequel l'associé décide ou contracte avec sa société.
@@ -169,6 +170,19 @@ Le tableau de lecture des statuts de l'étape 2 s'applique, avec « les associé
 4. **Contrôler le résultat et montrer le calcul** : quorum et majorité des statuts, puis plancher légal. Une décision collective n'est adoptée qu'avec au moins la majorité des voix exprimées, même si les statuts prévoient un seuil plus bas (Cass. ass. plén., 15 nov. 2024, n° 23-16.670). Seuil non atteint → résolution **rejetée**.
 5. **Statuts contraires** : même unanimes, les associés ne peuvent pas déroger par simple décision aux statuts sur les conditions de direction (Cass. com., 9 juill. 2025, n° 24-10.428, rendu sur une révocation). Modifier d'abord les statuts.
 6. **Conflit entre associés, montant contesté, convocation irrégulière** → avocat.
+
+### Décision annuelle des associés (SCI)
+
+1. **Lire les statuts** : délai, mode de décision, convocation, quorum, majorité, droits de vote, répartition des bénéfices, réserves prévues.
+2. **Choisir la forme** : assemblée ; consultation écrite, seulement si les statuts la prévoient ; ou acte signé par tous les associés (art. 1853 et 1854 C. civ.). L'acte unanime est souvent le plus simple quand tous sont d'accord.
+3. **Rapport du gérant** : obligatoire et écrit, au moins une fois par an, avec les bénéfices et les pertes réalisés ou prévisibles (art. 1856 C. civ.). Le préparer avec les chiffres fournis, même dans une SCI familiale.
+4. **Assemblée** : convocation par lettre recommandée au moins quinze jours avant (décret n° 78-704, art. 40), sauf règle applicable des statuts à vérifier. Demander la date réelle d'envoi.
+5. **Majorité** : celle des statuts. Statuts muets → unanimité de **tous** les associés, y compris les absents (art. 1852 C. civ.). Montrer le calcul ; ne jamais inventer un vote.
+6. **Affectation** : partir du résultat et du report à nouveau antérieur. **Pas de réserve légale** : l'art. L. 232-10 C. com. ne vise que les SARL et les sociétés par actions. Une réserve prévue par les statuts reste due. Répartition selon les parts, sauf clause contraire (art. 1844-1 C. civ.).
+7. **Fiscalité** : ne pas confondre distribution et imposition. SCI à l'IR ou à l'IS → skills `comptable` et `fiscaliste`.
+8. **Registre** : procès-verbal sur le registre spécial, coté et paraphé, ou sous forme électronique dans les conditions du décret (art. 45).
+
+S'arrêter et orienter vers un avocat ou un notaire : parts démembrées, indivision, associé mineur ou protégé, conflit, régularisation d'années passées.
 
 ## Points de vigilance
 
