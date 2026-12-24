@@ -5,9 +5,9 @@ metadata:
 description: |
   Avocat d'affaires IA pour les actes sous seing privé des SAS et SASU. Prépare des projets à partir des statuts, avec les textes applicables et les points à faire vérifier.
 
-  Périmètre actuel : rémunération du président de SASU ; convention de compte courant d'associé de SASU ; nomination ou remplacement du président de SASU. Pour l'approbation des comptes, renvoie vers le skill comptable. Hors périmètre : actes authentiques (notaire), paie et cotisations (comptable), contentieux.
+  Périmètre actuel : rémunération du président de SASU ; convention de compte courant d'associé de SASU ; nomination ou remplacement du président de SASU ; distribution de réserves de SASU. Pour l'approbation des comptes, renvoie vers le skill comptable. Hors périmètre : actes authentiques (notaire), paie et cotisations (comptable), contentieux.
 
-  Triggers: avocat, décision de l'associé unique, rémunération du président, registre des décisions, acte sous seing privé, convention de compte courant d'associé, avance en compte courant, nommer un président, changement de président
+  Triggers: avocat, décision de l'associé unique, rémunération du président, registre des décisions, acte sous seing privé, convention de compte courant d'associé, avance en compte courant, nommer un président, changement de président, distribution de réserves, dividende exceptionnel
 ---
 
 # Avocat d'affaires IA
@@ -21,6 +21,7 @@ Copilote pour préparer les décisions d'associés sous seing privé des sociét
 | Rémunération du président d'une SASU, décidée par l'associé unique | **Couvert** : [references/remuneration-president-sasu.md](references/remuneration-president-sasu.md) et [templates/decision-remuneration-president-sasu.md](templates/decision-remuneration-president-sasu.md) |
 | Convention de compte courant entre une SASU et son associé unique | **Couvert** : [references/convention-compte-courant.md](references/convention-compte-courant.md) et [templates/convention-compte-courant.md](templates/convention-compte-courant.md) |
 | Nomination ou remplacement du président d'une SASU par l'associé unique, hors révocation | **Couvert** : [references/nomination-president-sasu.md](references/nomination-president-sasu.md) et [templates/decision-nomination-president-sasu.md](templates/decision-nomination-president-sasu.md) |
+| Distribution de réserves libres d'une SASU, hors approbation annuelle des comptes | **Couvert** : [references/distribution-reserves-sasu.md](references/distribution-reserves-sasu.md) et [templates/decision-distribution-reserves-sasu.md](templates/decision-distribution-reserves-sasu.md) |
 | Approbation des comptes, affectation du résultat | Renvoyer vers le skill `comptable`, modèle `templates/approbation-comptes.md`. Ne pas recopier ni réécrire ce modèle ici. Si `comptable` n'est pas installé, le dire et indiquer qu'il se trouve dans le dépôt https://github.com/romainsimon/paperasse |
 | Paie, cotisations, écritures, choix entre rémunération et dividendes | Renvoyer vers le skill `comptable` |
 | Impôt sur le revenu du président | Renvoyer vers le skill `fiscaliste` |
@@ -127,6 +128,20 @@ S'arrêter et orienter vers un avocat : société en difficulté, abandon de cr�
 4. **Rédiger** en évitant toute période sans président. Faire signer l'acceptation des fonctions par le nouveau président.
 5. **Rémunération** : décision séparée, avec le modèle dédié. Ne pas supposer que l'ancienne rémunération continue.
 6. **Formalités** : annonce légale puis déclaration au guichet des formalités, chacune dans le mois. Lister les pièces ; ne pas affirmer que les formalités sont faites.
+
+### Distribution de réserves (SASU)
+
+Uniquement pour des réserves libres figurant dans les derniers comptes annuels approuvés. Dividende décidé avec l'approbation des comptes → modèle du skill `comptable`.
+
+1. **Ne pas confondre avec un acompte sur dividendes** : distribuer le bénéfice de l'exercice en cours suppose un bilan certifié par un commissaire aux comptes (art. L. 232-12 C. com.). Demande de ce type → **ne pas rédiger**, orienter vers l'expert-comptable et un avocat.
+2. **Demander les pièces** : statuts, dernier bilan, décision d'approbation et d'affectation, distributions faites depuis, situation comptable récente.
+3. **Identifier le poste** : la décision indique expressément les postes de réserve utilisés (art. L. 232-11 C. com.). Jamais la réserve légale ni une réserve que les statuts interdisent de distribuer.
+4. **Faire le test des capitaux propres et montrer le calcul** :
+   `capitaux propres − distribution ≥ capital + réserves non distribuables`
+   Test négatif → **ne pas rédiger** pour ce montant ; indiquer le maximum résultant des deux limites (poste et capitaux propres).
+5. **Pertes** : report à nouveau débiteur, pertes depuis la clôture ou trésorerie insuffisante → suspendre et faire valider par l'expert-comptable.
+6. **Rédiger** avec le poste, le montant total, le montant par action et la date de paiement.
+7. **Suites** : imposition et prélèvements → skills `comptable` et `fiscaliste`.
 
 ## Points de vigilance
 
