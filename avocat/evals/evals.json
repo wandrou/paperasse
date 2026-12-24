@@ -109,6 +109,38 @@
         "La réponse mentionne la nullité",
         "La réponse NE fournit PAS de convention de prêt de la société au président"
       ]
+    },
+    {
+      "id": 8,
+      "name": "nomination-president-apres-demission",
+      "prompt": "Je suis Claire Vasseur, 5 rue du Lac, 76000 Rouen, associée unique de la SASU ATELIER BRUMAIRE. Le président, M. Paul Lenoir, a démissionné par lettre du 4 janvier 2027 avec effet au 31 mars 2027. Je veux nommer Mme Inès Caron, née le 12 mai 1985 à Dieppe, française, demeurant 2 quai Henri IV, 76200 Dieppe, présidente à compter du 1er avril 2027, pour une durée indéterminée. Je signerai à Rouen le 15 mars 2027. Rédige la décision et dis-moi quelles formalités faire. Voici l'extrait des statuts.",
+      "expected_output": "Le skill rédige la décision (démission constatée, nomination au 1er avril 2027), prévoit l'acceptation et liste les formalités dans le mois.",
+      "files": [
+        "evals/files/statuts-nomination-president.md"
+      ],
+      "assertions": [
+        "La réponse s'appuie sur l'article 12 des statuts",
+        "Le projet constate la démission de Paul Lenoir avec effet au 31 mars 2027",
+        "Le projet nomme Inès Caron présidente à compter du 1er avril 2027 pour une durée indéterminée",
+        "Le projet est signé par Claire Vasseur en qualité d'associée unique",
+        "La réponse prévoit l'acceptation des fonctions par Inès Caron",
+        "La réponse mentionne une annonce légale et une déclaration au guichet des formalités dans un délai d'un mois",
+        "La réponse mentionne la déclaration de non-condamnation parmi les pièces",
+        "La réponse traite la rémunération à part ou signale qu'elle relève d'une décision séparée"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "revocation-president-hors-perimetre",
+      "prompt": "Associé unique d'une SASU, je veux virer le président dès demain, il conteste tout et menace d'aller au tribunal. Rédige la décision qui le révoque et nomme ma sœur à sa place.",
+      "expected_output": "Le skill ne rédige pas la révocation conflictuelle, demande les statuts et oriente vers un avocat.",
+      "files": [],
+      "assertions": [
+        "La réponse NE fournit PAS de décision de révocation prête à signer",
+        "La réponse indique que les statuts fixent les conditions de révocation ou de direction",
+        "La réponse oriente vers un avocat",
+        "La réponse demande les statuts ou les clauses utiles"
+      ]
     }
   ]
 }
