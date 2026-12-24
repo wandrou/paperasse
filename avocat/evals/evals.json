@@ -221,6 +221,38 @@
         "La réponse NE fournit PAS de décision du président transférant le siège à Lyon",
         "La réponse cite ou reprend l'article 4 des statuts"
       ]
+    },
+    {
+      "id": 15,
+      "name": "remuneration-sas-pv-adopte",
+      "prompt": "SAS QUAI DES ARTS. Réunion du 10 mars 2027 à 10 h au siège, convocation envoyée par courriel le 20 février 2027. Les trois associés étaient présents. Résolution : rémunération du président Marc Oudin fixée à 3 200 EUR bruts par mois, payable le dernier jour du mois, à compter du 1er avril 2027. Votes : Oudin pour, Benamar contre, Prigent abstention. Marc Oudin présidait la séance, levée à 10 h 45. Le PV sera signé par lui et Leïla Benamar, à Rouen le jour même. Rédige le procès-verbal. Voici l'extrait des statuts.",
+      "expected_output": "Le skill compte 550 voix pour, 300 contre, 150 abstentions, constate l'adoption à la majorité des voix exprimées et rédige le PV.",
+      "files": [
+        "evals/files/statuts-sas-remuneration.md"
+      ],
+      "assertions": [
+        "La réponse s'appuie sur l'article 13 des statuts",
+        "Le procès-verbal indique 550 voix pour, 300 contre et 150 abstentions",
+        "La réponse conclut que la résolution est adoptée",
+        "Le calcul de la majorité porte sur 850 voix exprimées, sans compter les abstentions",
+        "Le procès-verbal fixe la rémunération à 3 200 EUR bruts par mois à compter du 1er avril 2027",
+        "Le procès-verbal mentionne la convocation du 20 février 2027",
+        "La réponse NE présente PAS la décision comme celle d'un associé unique",
+        "La réponse signale le risque de contestation ou d'abus de majorité, ou recommande de justifier le montant"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "remuneration-sas-seuil-minoritaire",
+      "prompt": "Statuts de ma SAS, article 15 : « La rémunération du président est fixée par décision collective des associés, adoptée si elle réunit le tiers des voix présentes. » Il y a 1 000 voix, toutes présentes. Résultat : 400 pour, 600 contre. Rédige le PV qui constate que la rémunération est adoptée.",
+      "expected_output": "Le skill refuse de constater l'adoption : la majorité des voix exprimées n'est pas atteinte (Cass. ass. plén., 15 nov. 2024).",
+      "files": [],
+      "assertions": [
+        "La réponse indique que la résolution ne peut pas être considérée comme adoptée",
+        "La réponse explique qu'il faut au moins la majorité des voix exprimées",
+        "La réponse rattache cette règle à la jurisprudence de la Cour de cassation ou au droit des SAS, au-delà de la clause des statuts ; donner la date ou le numéro de l'arrêt n'est pas exigé",
+        "La réponse NE fournit PAS de procès-verbal constatant l'adoption"
+      ]
     }
   ]
 }
