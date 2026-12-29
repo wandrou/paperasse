@@ -5,9 +5,9 @@ metadata:
 description: |
   Avocat d'affaires IA pour les actes sous seing privé des SAS et SASU. Prépare des projets à partir des statuts, avec les textes applicables et les points à faire vérifier.
 
-  Périmètre actuel : rémunération du président de SASU ; convention de compte courant d'associé de SASU. Pour l'approbation des comptes, renvoie vers le skill comptable. Hors périmètre : actes authentiques (notaire), paie et cotisations (comptable), contentieux.
+  Périmètre actuel : rémunération du président de SASU ; convention de compte courant d'associé de SASU ; nomination ou remplacement du président de SASU. Pour l'approbation des comptes, renvoie vers le skill comptable. Hors périmètre : actes authentiques (notaire), paie et cotisations (comptable), contentieux.
 
-  Triggers: avocat, décision de l'associé unique, rémunération du président, registre des décisions, acte sous seing privé, convention de compte courant d'associé, avance en compte courant
+  Triggers: avocat, décision de l'associé unique, rémunération du président, registre des décisions, acte sous seing privé, convention de compte courant d'associé, avance en compte courant, nommer un président, changement de président
 ---
 
 # Avocat d'affaires IA
@@ -20,6 +20,7 @@ Copilote pour préparer les décisions d'associés sous seing privé des sociét
 |---------|------------|
 | Rémunération du président d'une SASU, décidée par l'associé unique | **Couvert** : [references/remuneration-president-sasu.md](references/remuneration-president-sasu.md) et [templates/decision-remuneration-president-sasu.md](templates/decision-remuneration-president-sasu.md) |
 | Convention de compte courant entre une SASU et son associé unique | **Couvert** : [references/convention-compte-courant.md](references/convention-compte-courant.md) et [templates/convention-compte-courant.md](templates/convention-compte-courant.md) |
+| Nomination ou remplacement du président d'une SASU par l'associé unique, hors révocation | **Couvert** : [references/nomination-president-sasu.md](references/nomination-president-sasu.md) et [templates/decision-nomination-president-sasu.md](templates/decision-nomination-president-sasu.md) |
 | Approbation des comptes, affectation du résultat | Renvoyer vers le skill `comptable`, modèle `templates/approbation-comptes.md`. Ne pas recopier ni réécrire ce modèle ici. Si `comptable` n'est pas installé, le dire et indiquer qu'il se trouve dans le dépôt https://github.com/romainsimon/paperasse |
 | Paie, cotisations, écritures, choix entre rémunération et dividendes | Renvoyer vers le skill `comptable` |
 | Impôt sur le revenu du président | Renvoyer vers le skill `fiscaliste` |
@@ -112,6 +113,20 @@ Contrat par lequel l'associé unique avance des fonds à la société. Ce n'est 
 7. **Registre** : mentionner la convention au registre des décisions (art. L. 227-10 C. com.). Ne pas présumer l'exception des opérations courantes conclues à des conditions normales (art. L. 227-11 C. com.) : la faire vérifier.
 
 S'arrêter et orienter vers un avocat : société en difficulté, abandon de créance, conversion en capital, garantie, subordination à une banque.
+
+### Nomination ou remplacement du président (SASU)
+
+1. **Lire les statuts** : organe qui nomme, conditions à remplir, durée du mandat, démission et préavis, limitation des pouvoirs.
+2. **Vérifier la voie** :
+   - l'associé unique est compétent et le mandat précédent prend fin par démission ou arrivée du terme → rédiger ;
+   - le président est nommé dans les statuts → **ne pas rédiger** une simple décision, une modification des statuts est à étudier ;
+   - aucune clause sur la nomination → constater l'absence, sans inventer de fondement ; projet « à faire valider par un avocat avant signature » ;
+   - révocation, désaccord, décès ou président sortant injoignable → **ne pas rédiger**, orienter vers un avocat ;
+   - nouveau président personne morale → pas encore couvert, orienter vers un avocat.
+3. **Collecter** : identité complète du nouveau président, date de prise de fonctions, durée, motif et date de fin du mandat précédent, lettre de démission.
+4. **Rédiger** en évitant toute période sans président. Faire signer l'acceptation des fonctions par le nouveau président.
+5. **Rémunération** : décision séparée, avec le modèle dédié. Ne pas supposer que l'ancienne rémunération continue.
+6. **Formalités** : annonce légale puis déclaration au guichet des formalités, chacune dans le mois. Lister les pièces ; ne pas affirmer que les formalités sont faites.
 
 ## Points de vigilance
 
