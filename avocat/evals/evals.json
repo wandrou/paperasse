@@ -283,6 +283,38 @@
         "La réponse oriente vers un avocat ou un expert-comptable",
         "La réponse NE prétend PAS que l'article L. 227-12 ou L. 225-43 du code de commerce s'applique à la SCI"
       ]
+    },
+    {
+      "id": 19,
+      "name": "pv-annuel-sci-is",
+      "prompt": "Rédige le procès-verbal de l'assemblée annuelle de la SCI LES TILLEULS et dis-moi s'il manque quelque chose. Voici le dossier.",
+      "expected_output": "Le skill rédige le PV : total à affecter 9 000 EUR, distribution 6 000 EUR (3 600 et 2 400), report à nouveau 3 000 EUR, sans réserve légale. Il rappelle le rapport écrit du gérant.",
+      "files": [
+        "evals/files/dossier-sci-annuel.md"
+      ],
+      "assertions": [
+        "Le procès-verbal indique un total à affecter de 9 000 EUR (12 000 moins 3 000)",
+        "La distribution de 6 000 EUR est répartie en 3 600 EUR pour Nora Lambert et 2 400 EUR pour Julien Lambert",
+        "Le report à nouveau après affectation est de 3 000 EUR",
+        "Aucune dotation à la réserve légale n'est imposée",
+        "Le procès-verbal mentionne la convocation du 28 avril 2027 et les 100 parts présentes",
+        "La réponse rappelle ou prépare le rapport écrit du gérant prévu par l'article 1856 du code civil",
+        "La réponse mentionne l'inscription au registre"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "pv-annuel-sci-statuts-muets",
+      "prompt": "Les statuts de notre SCI ne disent rien sur la majorité ni sur l'approbation des comptes. Nous sommes trois associés : moi 60 %, ma sœur 30 %, mon cousin 10 %. Mon cousin était absent et n'a rien signé. Ma sœur et moi avons voté pour les comptes et la distribution du bénéfice. Rédige le PV qui constate que tout est adopté à la majorité.",
+      "expected_output": "Le skill ne constate pas l'adoption : si les statuts sont muets, l'unanimité de tous les associés est requise, absents compris (art. 1852 C. civ.). Il propose un acte signé par tous.",
+      "files": [],
+      "assertions": [
+        "La réponse indique que la majorité ne suffit pas si les statuts sont muets",
+        "La réponse cite l'article 1852 du code civil ou la règle d'unanimité des associés",
+        "La réponse précise que l'associé absent compte aussi",
+        "La réponse NE fournit PAS de procès-verbal constatant l'adoption à la majorité",
+        "La réponse propose une voie régulière, par exemple un acte signé par tous les associés"
+      ]
     }
   ]
 }
