@@ -45,7 +45,7 @@
       "slug": "avocat",
       "name": "Avocat d'Affaires",
       "path": "avocat/SKILL.md",
-      "description": "Actes d'associés sous seing privé à partir des statuts : rémunération du président de SASU, convention de compte courant d'associé de SASU, nomination ou remplacement du président de SASU, distribution de réserves de SASU, transfert du siège d'une SASU, rémunération du président de SAS pluripersonnelle"
+      "description": "Actes d'associés sous seing privé à partir des statuts : rémunération du président de SASU ou de SAS, convention de compte courant d'associé de SASU ou de SCI, nomination du président, distribution de réserves et transfert du siège d'une SASU"
     }
   ],
   "integrations": ["qonto", "stripe"],

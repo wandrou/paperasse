@@ -13,15 +13,18 @@
 <!-- Variante B : associé unique personne morale -->
 La société {{associe.denomination}}, {{associe.forme}} au capital de {{associe.capital}} EUR, dont le siège social est situé {{associe.adresse}}, SIREN {{associe.siren}}, représentée par {{associe.representant}}, en qualité de {{associe.representant_qualite}},
 
+<!-- SASU : « associé unique ». SCI : « associé, détenant … parts sur … ». -->
 associé unique de la Société désignée ci-dessous (l'« Associé »),
 
 ## Et
 
 **{{company.name}}**
+<!-- SCI : remplacer par « Société civile immobilière ». -->
 Société par actions simplifiée unipersonnelle au capital de {{company.capital}} EUR
 Siège social : {{company.address}}
 SIREN {{company.siren}} — {{company.rcs}}
 
+<!-- SCI : remplacer « président » par « gérant », ici et dans la signature. -->
 représentée par {{president.civilite}} {{president.prenom}} {{president.nom}}, en qualité de président (la « Société »),
 
 ---
@@ -67,9 +70,13 @@ La Société peut rembourser tout ou partie du solde par anticipation, sans pén
 
 La convention prend effet à sa signature et s'applique jusqu'au remboursement complet du solde. Toute modification fait l'objet d'un écrit signé par les deux parties.
 
-### Article 6 : Registre
+### Article 6 : Information et accord des associés
 
+<!-- Variante A : SASU -->
 La convention est mentionnée au registre des décisions de l'associé unique, conformément à l'article L. 227-10 du code de commerce.
+
+<!-- Variante B : SCI. À garder seulement si l'accord a réellement été donné. -->
+La signature de la présente convention a été autorisée par les associés le {{accord.date}}, conformément à {{accord.fondement}}.
 
 ---
 
