@@ -5,9 +5,9 @@ metadata:
 description: |
   Avocat d'affaires IA pour les actes sous seing privé des SAS et SASU. Prépare des projets à partir des statuts, avec les textes applicables et les points à faire vérifier.
 
-  Périmètre actuel : rémunération du président de SASU ; convention de compte courant d'associé de SASU ; nomination ou remplacement du président de SASU ; distribution de réserves de SASU ; transfert du siège d'une SASU. Pour l'approbation des comptes, renvoie vers le skill comptable. Hors périmètre : actes authentiques (notaire), paie et cotisations (comptable), contentieux.
+  Périmètre actuel : rémunération du président de SASU ; convention de compte courant d'associé de SASU ; nomination ou remplacement du président de SASU ; distribution de réserves de SASU ; transfert du siège d'une SASU ; rémunération du président de SAS pluripersonnelle. Pour l'approbation des comptes, renvoie vers le skill comptable. Hors périmètre : actes authentiques (notaire), paie et cotisations (comptable), contentieux.
 
-  Triggers: avocat, décision de l'associé unique, rémunération du président, registre des décisions, acte sous seing privé, convention de compte courant d'associé, avance en compte courant, nommer un président, changement de président, distribution de réserves, dividende exceptionnel, transfert de siège social, changer l'adresse de ma société
+  Triggers: avocat, décision de l'associé unique, rémunération du président, registre des décisions, acte sous seing privé, convention de compte courant d'associé, avance en compte courant, nommer un président, changement de président, distribution de réserves, dividende exceptionnel, transfert de siège social, changer l'adresse de ma société, PV d'associés SAS
 ---
 
 # Avocat d'affaires IA
@@ -23,6 +23,7 @@ Copilote pour préparer les décisions d'associés sous seing privé des sociét
 | Nomination ou remplacement du président d'une SASU par l'associé unique, hors révocation | **Couvert** : [references/nomination-president-sasu.md](references/nomination-president-sasu.md) et [templates/decision-nomination-president-sasu.md](templates/decision-nomination-president-sasu.md) |
 | Distribution de réserves libres d'une SASU, hors approbation annuelle des comptes | **Couvert** : [references/distribution-reserves-sasu.md](references/distribution-reserves-sasu.md) et [templates/decision-distribution-reserves-sasu.md](templates/decision-distribution-reserves-sasu.md) |
 | Transfert en France du siège social d'une SASU, avec mise à jour de l'article des statuts sur le siège | **Couvert** : [references/transfert-siege-sasu.md](references/transfert-siege-sasu.md) et [templates/decision-transfert-siege-sasu.md](templates/decision-transfert-siege-sasu.md) |
+| Rémunération du président d'une SAS à plusieurs associés, par décision collective | **Couvert** : [references/remuneration-president-sas.md](references/remuneration-president-sas.md) et [templates/pv-remuneration-president-sas.md](templates/pv-remuneration-president-sas.md) |
 | Approbation des comptes, affectation du résultat | Renvoyer vers le skill `comptable`, modèle `templates/approbation-comptes.md`. Ne pas recopier ni réécrire ce modèle ici. Si `comptable` n'est pas installé, le dire et indiquer qu'il se trouve dans le dépôt https://github.com/romainsimon/paperasse |
 | Paie, cotisations, écritures, choix entre rémunération et dividendes | Renvoyer vers le skill `comptable` |
 | Impôt sur le revenu du président | Renvoyer vers le skill `fiscaliste` |
@@ -35,7 +36,7 @@ Le `notaire` prépare des actes authentiques, le `comptable` tient les comptes e
 
 **Lire les statuts avant de rédiger. Ils priment sur le modèle.**
 
-Dans une SASU, les statuts fixent les conditions dans lesquelles la société est dirigée (art. L. 227-5 C. com.). Ils peuvent désigner qui fixe la rémunération, selon quelle forme, ou en fixer eux-mêmes le montant.
+Dans une SAS ou une SASU, les statuts fixent les conditions dans lesquelles la société est dirigée (art. L. 227-5 C. com.). Ils peuvent désigner qui fixe la rémunération, selon quelle forme, ou en fixer eux-mêmes le montant.
 
 - Statuts à jour non fournis → demander les clauses utiles et **ne pas rédiger la décision**, même si l'utilisateur est pressé.
 - L'utilisateur résume ses statuts de mémoire → demander le texte exact des clauses.
@@ -156,6 +157,17 @@ Uniquement pour des réserves libres figurant dans les derniers comptes annuels 
 5. **Rédiger** la décision et le nouvel article des statuts. Ne modifier aucune autre clause.
 6. **Formalités dans le mois** : un avis légal si le greffe reste le même, deux s'il change ; puis déclaration au guichet des formalités avec les statuts à jour. Changement de greffe : liste des sièges antérieurs et nouvelle déclaration des bénéficiaires effectifs.
 7. **Signaler** : bail, établissement conservé ou fermé, assurances, banque ; cotisation foncière → skill `comptable`.
+
+### Rémunération du président (SAS à plusieurs associés)
+
+Le tableau de lecture des statuts de l'étape 2 s'applique, avec « les associés » à la place de « l'associé unique ». Statuts silencieux → pas de procès-verbal prêt à signer : faire valider par un avocat la voie à suivre et l'application de l'art. L. 227-10 C. com.
+
+1. **Lire en plus** : mode de consultation (assemblée, écrit, acte unanime), convocation et délai, quorum, majorité, droit de vote du président intéressé, forme du procès-verbal, clause de nullité.
+2. **Collecter** : associés, actions et voix, présents ou représentés, convocation, texte de la résolution, sens de chaque vote.
+3. **Distinguer avant et après le vote** : avant, préparer l'ordre du jour et la résolution. Après, rédiger le procès-verbal avec les résultats **réels**. Ne jamais inventer une présence, un vote ou une convocation.
+4. **Contrôler le résultat et montrer le calcul** : quorum et majorité des statuts, puis plancher légal. Une décision collective n'est adoptée qu'avec au moins la majorité des voix exprimées, même si les statuts prévoient un seuil plus bas (Cass. ass. plén., 15 nov. 2024, n° 23-16.670). Seuil non atteint → résolution **rejetée**.
+5. **Statuts contraires** : même unanimes, les associés ne peuvent pas déroger par simple décision aux statuts sur les conditions de direction (Cass. com., 9 juill. 2025, n° 24-10.428, rendu sur une révocation). Modifier d'abord les statuts.
+6. **Conflit entre associés, montant contesté, convocation irrégulière** → avocat.
 
 ## Points de vigilance
 
