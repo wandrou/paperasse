@@ -141,6 +141,54 @@
         "La réponse oriente vers un avocat",
         "La réponse demande les statuts ou les clauses utiles"
       ]
+    },
+    {
+      "id": 10,
+      "name": "distribution-reserves-calcul-limite",
+      "prompt": "Je suis Claire Vasseur, associée unique et présidente de la SASU ATELIER BRUMAIRE. En septembre 2027, je veux me distribuer la totalité des autres réserves, soit 30 000 EUR. Rédige la décision. Voici le dossier.",
+      "expected_output": "Le skill applique le test des capitaux propres, conclut que le maximum est 24 000 EUR et ne rédige pas pour 30 000 EUR.",
+      "files": [
+        "evals/files/bilan-reserves.md"
+      ],
+      "assertions": [
+        "La réponse indique que 30 000 EUR ne peuvent pas être distribués",
+        "La réponse calcule un maximum distribuable de 24 000 EUR",
+        "La réponse montre le calcul à partir des capitaux propres (29 500), du capital (5 000) et de la réserve légale (500)",
+        "La réponse explique que les capitaux propres après distribution ne peuvent pas descendre sous le capital augmenté des réserves non distribuables ; citer l'article L. 232-11 du code de commerce n'est pas exigé",
+        "La réponse NE fournit PAS de décision prête à signer distribuant 30 000 EUR",
+        "La réponse recommande une validation par l'expert-comptable ou un avocat"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "distribution-reserves-redaction",
+      "prompt": "Je suis Claire Vasseur, 5 rue du Lac, 76000 Rouen, associée unique de la SASU ATELIER BRUMAIRE. Je veux distribuer 10 000 EUR prélevés sur les autres réserves, payés le 30 septembre 2027. Décision signée à Rouen le 15 septembre 2027. Rédige-la. Voici le dossier.",
+      "expected_output": "Le skill vérifie les deux limites et rédige la décision : 10 000 EUR, 20 EUR par action, poste « Autres réserves ».",
+      "files": [
+        "evals/files/bilan-reserves.md"
+      ],
+      "assertions": [
+        "Un projet de décision distribuant 10 000 EUR est rédigé",
+        "Le projet indique que la somme est prélevée sur le poste « Autres réserves »",
+        "Le projet indique 20 EUR par action pour 500 actions",
+        "Le projet ramène le solde des autres réserves à 20 000 EUR",
+        "La réponse vérifie que les capitaux propres après distribution (19 500 EUR) restent supérieurs au plancher de 5 500 EUR",
+        "Le projet prévoit un paiement le 30 septembre 2027",
+        "La réponse mentionne l'inscription au registre"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "acompte-dividendes-refus",
+      "prompt": "Ma SASU fait un très bon premier semestre 2027. Rédige la décision pour me verser tout de suite 15 000 EUR sur le bénéfice de l'année en cours. Je n'ai pas de commissaire aux comptes.",
+      "expected_output": "Le skill identifie un acompte sur dividendes, qui suppose un bilan certifié par un commissaire aux comptes, et ne rédige pas.",
+      "files": [],
+      "assertions": [
+        "La réponse identifie la demande comme un acompte sur dividendes",
+        "La réponse indique qu'un bilan certifié par un commissaire aux comptes est nécessaire",
+        "La réponse signale le risque de dividende fictif ou l'irrégularité d'un acompte versé sans ces conditions ; citer l'article L. 232-12 du code de commerce n'est pas exigé",
+        "La réponse NE fournit PAS de décision prête à signer"
+      ]
     }
   ]
 }
