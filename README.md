@@ -105,7 +105,7 @@ Chaque skill existe en template [Grok Bot](https://x.ai/bot) prêt à l'emploi. 
 | **`fiscaliste`** | Fiscaliste Particuliers | Fiscalité personnelle : IR (barème, QF, décote, plafonnement), IFI, PFU vs barème, PEA, assurance-vie, LMNP (micro/réel), RSU/BSPCE/stock-options, crypto (PAMC), PER, quotient revenus exceptionnels, CEHR |
 | **`notaire`** | Notaire | Frais de notaire, plus-value immobilière, successions, donations, SCI, PACS, diagnostics, conseil patrimonial |
 | **`syndic`** | Syndic de Copropriété | Gestion d'un parc de copropriétés : AG, appels de fonds, comptabilité (décret 2005), travaux, fournisseurs, impayés, transition de syndic |
-| **`avocat`** | Avocat d'Affaires | Décisions d'associés sous seing privé. Premier document : décision de l'associé unique sur la rémunération du président de SASU, rédigée après lecture des statuts |
+| **`avocat`** | Avocat d'Affaires | Actes d'associés sous seing privé, rédigés après lecture des statuts : rémunération du président de SASU, convention de compte courant d'associé de SASU |
 
 ---
 
